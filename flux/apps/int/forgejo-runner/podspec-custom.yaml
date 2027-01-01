@@ -1,0 +1,6 @@
+containers:
+  - name: main
+    image: git.vpn.lab.com/user01/ci-image-general:latest
+    resources:
+      requests: { cpu: 500m, memory: 1Gi }
+      limits: { memory: 4Gi }

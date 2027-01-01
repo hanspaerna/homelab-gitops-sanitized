@@ -1,0 +1,8 @@
+namespace: renovate
+
+resources:
+  - namespace.yaml
+  - cronjob.yaml
+  - configmap.yaml
+  - secrets.yaml
+  - storage.yaml

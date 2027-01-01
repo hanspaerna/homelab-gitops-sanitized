@@ -1,0 +1,55 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "kubernetes": {
+    "managerFilePatterns": ["/^flux/.+\\.ya?ml$/"]
+  },
+  "flux": {
+    "managerFilePatterns": ["/^flux/.+\\.ya?ml$/"]
+  },
+  "ansible": {
+    "managerFilePatterns": ["/^ansible/.+\\.ya?ml$/"]
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^flux/.+\\.ya?ml$/"],
+      "matchStrings": [
+        "# renovate: image\\s+value: [\"']?(?<depName>[^:\\s\"']+):(?<currentValue>[^\\s\"'@]+)"
+      ],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "jsonata",
+      "fileFormat": "json",
+      "managerFilePatterns": ["/^renderer\\.json$/"],
+      "datasourceTemplate": "helm",
+      "matchStrings": [
+        "charts.{ \"depName\": chart, \"currentValue\": chart_version, \"registryUrl\": repo_url }"
+      ]
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Resolve OpenTofu providers and modules from the OpenTofu registry",
+      "matchFileNames": ["opentofu/**"],
+      "matchDatasources": ["terraform-provider", "terraform-module"],
+      "registryUrls": ["https://registry.opentofu.org"]
+    },
+    {
+      "description": "No Kubernetes updates for read-only files (should be managed by the custom manager for Renderer.sh)",
+      "matchManagers": ["kubernetes", "flux", "custom.regex"],
+      "matchFileNames": ["**/*.readonly.yaml"],
+      "enabled": false
+    }
+  ],
+  "constraints": {
+    "helm": "4.0.4"
+  },
+  "postUpgradeTasks": {
+    "commands": ["./renderer.sh install"],
+    "fileFilters": ["flux/**/manifest.readonly.yaml"],
+    "installTools": { "helm": {} },
+    "executionMode": "branch"
+  }
+}

@@ -1,0 +1,20 @@
+runner:
+  capacity: 1
+  timeout: 3h
+  shutdown_timeout: 3h
+container:
+  docker_host: "-"
+server:
+  connections:
+    main:
+      url: http://forgejo-svc.forgejo.svc.cluster.local:3000
+      uuid: 32626565-6562-6338-3738-396361636538
+      token_url: file:///secrets/token
+      labels:
+        - "ci-image-general:k8s:///config/podspec-custom.yaml"
+plugins:
+  k8s:
+    address: "unix:///plugin/forgejo-runner-k8s.sock"
+    options:
+      namespace: forgejo-runner
+      poll_timeout: 10m

@@ -1,0 +1,15 @@
+namespace: forgejo-runner
+
+resources:
+  - namespace.yaml
+  - deployment.yaml
+  - rbac.yaml
+  - secrets.yaml
+  - svc.yaml
+  - networkpolicy.yaml
+
+configMapGenerator:
+  - name: forgejo-runner-config
+    files:
+      - runner.yaml
+      - podspec-custom.yaml

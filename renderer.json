@@ -1,0 +1,103 @@
+{
+  "charts": [
+    {
+      "chart": "authelia",
+      "chart_version": "0.11.23",
+      "repo_url": "https://charts.authelia.com",
+      "repo_name": "authelia",
+      "folder": "authelia",
+      "namespace": "authelia",
+      "is_infrastructure": "false"
+    },
+    {
+      "chart": "crowdsec",
+      "chart_version": "0.23.0",
+      "repo_url": "https://crowdsecurity.github.io/helm-charts",
+      "repo_name": "crowdsec",
+      "folder": "crowdsec",
+      "namespace": "crowdsec",
+      "is_infrastructure": "false"
+    },
+    {
+      "chart": "grafana",
+      "chart_version": "12.3.3",
+      "repo_url": "https://grafana-community.github.io/helm-charts",
+      "repo_name": "grafana-community",
+      "folder": "grafana",
+      "namespace": "grafana",
+      "is_infrastructure": "false"
+    },
+    {
+      "chart": "traefik",
+      "chart_version": "40.0.0",
+      "repo_url": "https://traefik.github.io/charts",
+      "repo_name": "traefik",
+      "folder": "traefik",
+      "namespace": "traefik",
+      "is_infrastructure": "false"
+    },
+    {
+      "chart": "alloy",
+      "chart_version": "1.8.1",
+      "repo_url": "https://grafana.github.io/helm-charts",
+      "repo_name": "grafana",
+      "folder": "alloy",
+      "namespace": "alloy",
+      "is_infrastructure": "true"
+    },
+    {
+      "chart": "csi-driver-nfs",
+      "chart_version": "4.13.4",
+      "repo_url": "https://raw.githubusercontent.com/kubernetes-csi/csi-driver-nfs/master/charts",
+      "repo_name": "csi-driver-nfs",
+      "folder": "csi-driver-nfs",
+      "namespace": "kube-system",
+      "is_infrastructure": "true"
+    },
+    {
+      "chart": "zfs-localpv",
+      "chart_version": "2.11.2",
+      "repo_url": "https://openebs.github.io/zfs-localpv",
+      "repo_name": "zfs-localpv",
+      "folder": "csi-zfs-localpv",
+      "namespace": "csi-zfs-localpv",
+      "is_infrastructure": "true"
+    },
+    {
+      "chart": "kube-state-metrics",
+      "chart_version": "7.4.0",
+      "repo_url": "https://prometheus-community.github.io/helm-charts",
+      "repo_name": "kube-state-metrics",
+      "folder": "kube-state-metrics",
+      "namespace": "kube-state-metrics",
+      "is_infrastructure": "true"
+    },
+    {
+      "chart": "victoria-logs-single",
+      "chart_version": "0.12.4",
+      "repo_url": "https://victoriametrics.github.io/helm-charts",
+      "repo_name": "vm",
+      "folder": "victoria-logs",
+      "namespace": "victoria-logs",
+      "is_infrastructure": "true"
+    },
+    {
+      "chart": "victoria-metrics-single",
+      "chart_version": "0.38.0",
+      "repo_url": "https://victoriametrics.github.io/helm-charts",
+      "repo_name": "vm",
+      "folder": "victoria-metrics",
+      "namespace": "victoria-metrics",
+      "is_infrastructure": "true"
+    },
+    {
+      "chart": "volsync",
+      "chart_version": "0.17.0",
+      "repo_url": "https://backube.github.io/helm-charts",
+      "repo_name": "volsync",
+      "folder": "volsync",
+      "namespace": "volsync",
+      "is_infrastructure": "true"
+    }
+  ]
+}

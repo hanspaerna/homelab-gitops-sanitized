@@ -1,0 +1,85 @@
+---
+# we need this to build containers out of Dockerfile files inside projects during CI
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: buildkitd
+spec:
+  selector:
+    matchLabels:
+      app: buildkitd
+  template:
+    metadata:
+      labels:
+        app: buildkitd
+    spec:
+      containers:
+        - name: buildkitd
+          image: moby/buildkit:v0.35.2
+          args: ["--addr", "tcp://0.0.0.0:1234"]
+          securityContext:
+            privileged: true
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: forgejo-runner
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: forgejo-runner
+  template:
+    metadata:
+      labels:
+        app: forgejo-runner
+    spec:
+      serviceAccountName: forgejo-runner
+      terminationGracePeriodSeconds: 10860
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      initContainers:
+        - name: k8s-plugin
+          image: git.erwanleboucher.dev/eleboucher/runner-k8s-plugin:13.3.1 # this plugin integrates runner into k8s while there's no official support
+          restartPolicy: Always # a sidecar
+          args: ["--listen", "unix:///plugin/forgejo-runner-k8s.sock"]
+          volumeMounts:
+            - name: plugin
+              mountPath: /plugin
+            - name: config
+              mountPath: /config
+              readOnly: true
+      containers:
+        - name: runner
+          image: data.forgejo.org/forgejo/runner:13.3.0
+          command: ["forgejo-runner", "daemon", "--config", "/config/runner.yaml"]
+          workingDir: /data
+          env:
+            - name: HOME
+              value: /data
+          volumeMounts:
+            - name: plugin
+              mountPath: /plugin
+            - name: config
+              mountPath: /config
+              readOnly: true
+            - name: secrets
+              mountPath: /secrets
+              readOnly: true
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: plugin
+          emptyDir: {}
+        - name: data
+          emptyDir: {}
+        - name: config
+          configMap:
+            name: forgejo-runner-config
+        - name: secrets
+          secret:
+            secretName: forgejo-runner-secret
